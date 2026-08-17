@@ -24,9 +24,28 @@ links keep working once DNS points at Vercel.
 
 ## Deploying
 
+The Vercel CLI needs a one-time interactive login (it opens a browser):
+
+```bash
+vercel login
+```
+
+Then, from this directory:
+
+```bash
+vercel
+```
+
+That produces a preview URL. Check it, then promote:
+
 ```bash
 vercel --prod
 ```
+
+Finally, add `schoolmaim.co.il` and `www.schoolmaim.co.il` to the project under
+Settings → Domains, and only then repoint DNS at the registrar to the records Vercel
+shows (apex `A` → `76.76.21.21`, `www` → `CNAME cname.vercel-dns.com`). Verify the
+preview first — the DNS change is the step that is awkward to undo.
 
 `vercel.json` sets `trailingSlash: true` — this matters. Every WordPress URL ends in a
 slash and every canonical tag includes it; without the flag Vercel would 301 `/מחירים/`
@@ -71,3 +90,10 @@ stylesheet and asserts the target exists on disk.
 
 Fonts come from `fonts.googleapis.com` (live CDN, left as-is). Outbound links point at
 `wa.me`, Instagram, Facebook, Waze, and YouTube — all intentional.
+
+## Known cosmetic defect, inherited
+
+`/הצהרת-נגישות/` contains two malformed links whose `href` values have escaped quotes
+baked into them (`\"https://www.schoolmaim.co.il\"`, `\"tel:052-3805050\"`). They are
+broken on the live WordPress site too; the mirror reproduces them faithfully rather than
+silently editing page content. Fixing them means editing that page's HTML.
