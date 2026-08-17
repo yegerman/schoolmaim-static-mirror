@@ -6,3 +6,4 @@ node_modules/
 visual-diff/
 layout-diff-*.log
 visual-diff-*.log
+layout-*.log
