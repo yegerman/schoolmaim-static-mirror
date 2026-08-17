@@ -2,3 +2,7 @@ originals/
 wget.log
 .vercel
 .DS_Store
+node_modules/
+visual-diff/
+layout-diff-*.log
+visual-diff-*.log

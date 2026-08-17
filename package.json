@@ -1,0 +1,21 @@
+{
+  "name": "gili",
+  "version": "1.0.0",
+  "description": "A frozen static copy of the WordPress site `https://schoolmaim.co.il/` (מים — בית הספר המוביל לשחייה), taken before its hosting was deprecated. Deployed to Vercel as plain static files — no PHP, no database, no build step.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0",
+    "puppeteer": "^25.8.0"
+  },
+  "allowScripts": {
+    "puppeteer@25.8.0": true
+  }
+}
