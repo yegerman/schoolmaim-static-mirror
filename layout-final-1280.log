@@ -1,0 +1,60 @@
+ok   home  (539 elements identical)
+DIFF באיזה-גיל-כדאי-ללמוד-לשחות: element count 240 -> 239
+ok   בטוחים-במים-המדריך-המקיף-לבטיחות-ילדי  (251 elements identical)
+ok   ביחד-או-לחוד-איך-לבחור-בין-לימוד-שחייה  (237 elements identical)
+ok   בין-דמעה-לחיוך-המדריך-השלם-להתמודדות-ע  (256 elements identical)
+ok   גלריה  (286 elements identical)
+ok   המדריך-המקיף-להתגברות-על-פחד-מים-אצל-מב  (245 elements identical)
+ok   המלצות  (285 elements identical)
+ok   הסיפור-שלי  (272 elements identical)
+ok   הצהרת-נגישות  (224 elements identical)
+ok   לנשום-לרווחה-מדוע-שחייה-היא-הספורט-המו  (230 elements identical)
+ok   לשחות-אל-מעבר-לאופק-המדריך-המלא-לאימונ  (239 elements identical)
+ok   מאמרים  (293 elements identical)
+ok   מדיניות-פרטיות  (265 elements identical)
+ok   מחירים  (273 elements identical)
+ok   סודות-היסוד-המדריך-המלא-להקניית-הרגלי  (283 elements identical)
+ok   עוגן-במים-מדוע-סגנון-החזה-הוא-הבחירה-הנ  (245 elements identical)
+ok   צור-קשר  (214 elements identical)
+ok   שאלת-מיליון-הדולר-כמה-זמן-באמת-לוקח-ללמ  (236 elements identical)
+DIFF שחייה-לילדים: 1/490 elements differ
+        live: 63:video.elementor-background-video-hosted|1280|150|640|block|16px|400|rgb(51, 51, 51)|rgba(0, 0, 0, 0)|start|0px
+        mine: 63:video.elementor-background-video-hosted|1280|720|640|block|16px|400|rgb(51, 51, 51)|rgba(0, 0, 0, 0)|start|0px
+DIFF שחייה-למבוגרים: 1/386 elements differ
+        live: 63:video.elementor-background-video-hosted|1280|150|640|block|16px|400|rgb(51, 51, 51)|rgba(0, 0, 0, 0)|start|0px
+        mine: 63:video.elementor-background-video-hosted|1280|720|640|block|16px|400|rgb(51, 51, 51)|rgba(0, 0, 0, 0)|start|0px
+ok   תקנון-אתר  (229 elements identical)
+ok   תקנון-ההרשמה  (326 elements identical)
+ok   category/uncategorized  (220 elements identical)
+ok   movie/הדגמה-של-שעור  (160 elements identical)
+ok   movie/הרגלי-מים  (160 elements identical)
+ok   movie/סרטון-1  (160 elements identical)
+ok   movie/סרטון-10  (160 elements identical)
+ok   movie/סרטון-2  (160 elements identical)
+ok   movie/סרטון-3  (160 elements identical)
+ok   movie/סרטון-4  (160 elements identical)
+ok   movie/סרטון-5  (160 elements identical)
+ok   movie/סרטון-6  (160 elements identical)
+ok   movie/סרטון-7  (160 elements identical)
+ok   movie/סרטון-8  (160 elements identical)
+ok   movie/סרטון-9  (160 elements identical)
+ok   reviews/המלצה1  (160 elements identical)
+ok   reviews/המלצה10  (160 elements identical)
+ok   reviews/המלצה2  (160 elements identical)
+ok   reviews/המלצה3  (160 elements identical)
+ok   reviews/המלצה4  (160 elements identical)
+ok   reviews/המלצה5  (160 elements identical)
+ok   reviews/המלצה6  (160 elements identical)
+ok   reviews/המלצה7  (160 elements identical)
+ok   reviews/המלצה8  (160 elements identical)
+ok   reviews/המלצה9  (160 elements identical)
+ok   services/אימוני-מאסטרס-2  (161 elements identical)
+ok   services/אימוני-מאסטרס  (161 elements identical)
+ok   services/קורס-קיץ-לימוד-שחייה-לילדים  (161 elements identical)
+ok   services/קורס-שיפור-סגנון-ילדים-2  (161 elements identical)
+ok   services/קורס-שיפור-סגנון-ילדים  (161 elements identical)
+ok   services/שיעורי-שחייה-למבוגרים-וזוגות-2  (161 elements identical)
+DIFF services/שיעורי-שחייה-למבוגרים-וזוגות: element count 161 -> 154
+DIFF services/שיעורי-שחייה-פרטיים-לילדים: element count 161 -> 154
+
+@1280px: 54 pages compared, 5 with differences

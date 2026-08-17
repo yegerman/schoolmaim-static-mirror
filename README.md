@@ -91,6 +91,16 @@ stylesheet and asserts the target exists on disk.
 Fonts come from `fonts.googleapis.com` (live CDN, left as-is). Outbound links point at
 `wa.me`, Instagram, Facebook, Waze, and YouTube — all intentional.
 
+## Deliberate changes from the original
+
+Two, and only two:
+
+1. **The footer agency credit was removed** — the `האתר נבנה ועוצב ע"י` heading and the iconiq
+   logo linking to `iconiqmedia.co.il`, on all 54 pages (`remove-credit.mjs`). The logo file was
+   deleted with it. The verification tools strip the same block from the live page before
+   comparing, so this change does not mask real differences.
+2. **Two videos were re-encoded** to get under the 100 MB per-file limit (see above).
+
 ## Known cosmetic defect, inherited
 
 `/הצהרת-נגישות/` contains two malformed links whose `href` values have escaped quotes

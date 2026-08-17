@@ -12,6 +12,22 @@ const localPathFor = (url) => {
   return join(ROOT, p, 'index.html');
 };
 
+// The footer agency credit was deliberately removed from the mirror. Cut it out of the live
+// HTML too, so that one intentional change does not drown out real differences.
+const dropCredit = (html) => {
+  const marker = html.indexOf('elementor-element-19cb8f45');
+  if (marker === -1) return html;
+  const open = html.lastIndexOf('<div', marker);
+  const tag = /<\/?div\b[^>]*>/gi;
+  tag.lastIndex = open;
+  let depth = 0;
+  for (let m; (m = tag.exec(html)); ) {
+    depth += m[0][1] === '/' ? -1 : 1;
+    if (depth === 0) return html.slice(0, open) + html.slice(m.index + m[0].length);
+  }
+  return html;
+};
+
 // Strip the parts that legitimately differ (nonce-ish ids, our own rewrites) before
 // measuring, so the numbers reflect content rather than plumbing.
 const fingerprint = (html) => {
@@ -53,7 +69,7 @@ for (const url of urls) {
     continue;
   }
   const res = await fetch(url);
-  const liveHtml = await res.text();
+  const liveHtml = dropCredit(await res.text());
   const live = fingerprint(liveHtml);
   const mine = fingerprint(readFileSync(lp, 'utf8'));
 

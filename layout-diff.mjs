@@ -17,10 +17,19 @@ const WIDTH = widthIdx > -1 ? Number(process.argv[widthIdx + 1]) : 1280;
 const onlyIdx = process.argv.indexOf('--only');
 const ONLY = onlyIdx > -1 ? process.argv[onlyIdx + 1] : null;
 const LOCAL = 'http://localhost:4321';
+// --baseline measures the live site against itself, so run-to-run instability (in-flight
+// entrance animations, Elementor's JS-computed justified gallery) can be told apart from a
+// real difference in the mirror.
+const BASELINE = process.argv.includes('--baseline');
 
 const urls = readFileSync('urls.txt', 'utf8').trim().split('\n');
 
+// The agency credit in the footer was deliberately removed from the mirror, so drop it from
+// the live side too — otherwise our one intentional change masks every real difference.
+export const CREDIT_SELECTOR = '.elementor-element-19cb8f45';
+
 const COLLECT = () => {
+  document.querySelector('.elementor-element-19cb8f45')?.remove();
   // Reveal anything held back by a scroll animation so both sides are in the same state.
   document.querySelectorAll('.elementor-invisible').forEach((el) => el.classList.remove('elementor-invisible'));
   const out = [];
@@ -57,6 +66,12 @@ const grab = async (url) => {
   await page.setViewport({ width: WIDTH, height: 900 });
   try {
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 120000 });
+    // Elementor animates buttons and headings in with transforms. An element caught mid-flight
+    // has the right size but a shifted `left`, which looks exactly like a layout difference —
+    // and the mirror loads from disk, so its animations are always further along than live's.
+    await page.addStyleTag({
+      content: `*, *::before, *::after { animation: none !important; transition: none !important; transform: none !important; }`,
+    });
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
         window.scrollTo(0, y);
@@ -79,7 +94,7 @@ for (const url of urls) {
   const label = decodeURIComponent(path).replace(/^\/|\/$/g, '') || 'home';
   if (ONLY && !label.includes(ONLY)) continue;
   try {
-    const [live, mine] = [await grab(url), await grab(LOCAL + path)];
+    const [live, mine] = [await grab(url), await grab(BASELINE ? url : LOCAL + path)];
     compared++;
     if (live.length !== mine.length) {
       console.log(`DIFF ${label}: element count ${live.length} -> ${mine.length}`);

@@ -42,6 +42,9 @@ async function settle(page) {
   await page.addStyleTag({ content: FREEZE });
   // Reveal everything Elementor would have animated in on scroll, and load lazy images.
   await page.evaluate(async () => {
+    // The footer agency credit was deliberately removed from the mirror; drop it from the live
+    // side too so our one intentional change does not mask real differences.
+    document.querySelector('.elementor-element-19cb8f45')?.remove();
     document.querySelectorAll('.elementor-invisible').forEach((el) => el.classList.remove('elementor-invisible'));
     document.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
     // scroll through the document so IntersectionObserver-driven content initialises
