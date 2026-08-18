@@ -100,6 +100,13 @@ Two, and only two:
    deleted with it. The verification tools strip the same block from the live page before
    comparing, so this change does not mask real differences.
 2. **Two videos were re-encoded** to get under the 100 MB per-file limit (see above).
+3. **The main menu was made to fit on one line** — see `public/wp-content/site-fixes.css`.
+   The 10 menu items need ~1019px, but the header only gives the nav 988px at 1440, 876px at
+   1280 and 750px at 1100, so `צור קשר` wrapped onto a second row on every common laptop
+   width. The fix scales item font-size and padding with the viewport; at ~1540px and above it
+   resolves to the original 20px and changes nothing, and below 1025px Elementor's burger menu
+   takes over untouched. Side effect: the header is 25px shorter where it used to wrap.
+   `inject-fixes.mjs` links the stylesheet from every page (idempotent).
 
 ## Known cosmetic defect, inherited
 
