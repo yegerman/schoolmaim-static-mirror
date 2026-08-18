@@ -93,7 +93,7 @@ Fonts come from `fonts.googleapis.com` (live CDN, left as-is). Outbound links po
 
 ## Deliberate changes from the original
 
-Two, and only two:
+Three, and only three:
 
 1. **The footer agency credit was removed** — the `האתר נבנה ועוצב ע"י` heading and the iconiq
    logo linking to `iconiqmedia.co.il`, on all 54 pages (`remove-credit.mjs`). The logo file was
