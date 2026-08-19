@@ -51,15 +51,17 @@ Change only the two website records; leave the mail records exactly as they are.
 
 | Name | Type | Value | Note |
 |---|---|---|---|
-| `schoolmaim.co.il` | A | `76.76.21.21` | **change** — Vercel apex |
-| `www` | CNAME | `cname.vercel-dns.com` | **change** — Vercel www |
+| `schoolmaim.co.il` | A | `216.198.79.1` (and `64.29.17.1`) | **change** — Vercel apex |
+| `www` | CNAME | `schoolmaim.co.il.` — leave as-is, it follows the apex | no change needed |
 | `schoolmaim.co.il` | MX | `50 mail.schoolmaim.co.il.` | **keep untouched** |
 | `mail` | A | `185.60.171.25` | **keep** until email is migrated |
 | `webmail` | A | `185.60.171.25` | keep while the old server lives |
 | `ftp` | CNAME | — | can be dropped; it only pointed at the old host |
 
-Confirm the apex IP and CNAME target against what the Vercel dashboard shows for this project
-under Settings → Domains — Vercel is the authority on its own values.
+These values came from Vercel's own API for this project
+(`GET /v6/domains/{domain}/config`), which returns `216.198.79.1` / `64.29.17.1` as rank 1 and
+the older `76.76.21.21` only as rank 2. Re-check before acting if time has passed — Vercel is
+the authority on its own values.
 
 ## Two routes
 
@@ -119,7 +121,7 @@ dig @ns1.sitesdepot.com +noall +answer schoolmaim.co.il A www.schoolmaim.co.il s
 After propagation:
 
 ```bash
-dig +short schoolmaim.co.il A            # 76.76.21.21
+dig +short schoolmaim.co.il A            # 216.198.79.1
 dig +short www.schoolmaim.co.il          # cname.vercel-dns.com -> Vercel IPs
 dig +short schoolmaim.co.il MX           # 50 mail.schoolmaim.co.il.  (unchanged)
 dig +short mail.schoolmaim.co.il         # 185.60.171.25              (unchanged)
