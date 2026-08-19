@@ -65,9 +65,11 @@ the authority on its own values.
 
 ## Two routes
 
-**Route A — ask Intervision/Interspace to edit the two records (recommended).**
-Smallest possible change. MX, `mail` and `webmail` stay exactly as they are, so email cannot
-break. No dependency on the agency.
+**Route A — edit the records yourself (recommended, and confirmed available).**
+Internic's panel has a working Zone editor at `portal.internic.co.il/zone/<id>`, logged in as the
+registrant. The NS rows there are read-only, which is exactly right: nameservers never move, so
+MX, `mail` and `webmail` stay untouched and email cannot break. Only the apex A record changes.
+Falling back to asking Intervision/Interspace is only needed if that editor is unavailable.
 
 **Route B — move the nameservers to Vercel.**
 Only if you want DNS at Vercel long-term. Then the *entire* zone above must be recreated there
@@ -95,8 +97,9 @@ To Intervision (`admin@intervision.co.il`) or Interspace (`domreg@interspace.net
 >
 > האתר עובר לשרת חדש (Vercel) ואבקש לעדכן שתי רשומות DNS בלבד:
 >
-> 1. רשומת ה-A של הדומיין הראשי `schoolmaim.co.il` — לשנות ל-`76.76.21.21`
-> 2. רשומת `www` — לשנות ל-CNAME בכיוון `cname.vercel-dns.com`
+> 1. רשומת ה-A של הדומיין הראשי `schoolmaim.co.il` — לשנות ל-`216.198.79.1`
+>    (אפשר להוסיף רשומת A שנייה: `64.29.17.1`)
+> 2. רשומת `www` — להשאיר כפי שהיא (CNAME לדומיין הראשי), היא תעקוב אחרי השינוי
 >
 > **חשוב מאוד:** אנא **לא** לשנות את רשומת ה-MX ואת רשומות `mail` ו-`webmail`. הדואר
 > האלקטרוני של הדומיין ממשיך לעבוד מול השרת הקיים בשלב זה, וכל שינוי בהן יפגע בקבלת הדואר.
@@ -122,7 +125,7 @@ After propagation:
 
 ```bash
 dig +short schoolmaim.co.il A            # 216.198.79.1
-dig +short www.schoolmaim.co.il          # cname.vercel-dns.com -> Vercel IPs
+dig +short www.schoolmaim.co.il          # schoolmaim.co.il. -> 216.198.79.1
 dig +short schoolmaim.co.il MX           # 50 mail.schoolmaim.co.il.  (unchanged)
 dig +short mail.schoolmaim.co.il         # 185.60.171.25              (unchanged)
 curl -sI https://schoolmaim.co.il/ | head -1
