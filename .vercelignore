@@ -1,0 +1,11 @@
+# Only public/ is served. Everything else is tooling for producing and verifying the mirror.
+node_modules
+originals
+visual-diff
+*.log
+*.mjs
+urls.txt
+package.json
+package-lock.json
+README.md
+DNS-CUTOVER.md
