@@ -80,8 +80,25 @@ The scripts are kept for reproducibility — you do not need to run them again.
    (`koranitours.co.il`). All were pulled local, so the mirror has no dead dependency on
    hosts that are going away.
 
+7. `node relativize-assets.mjs` — Elementor writes media URLs into JSON `data-*` attributes as
+   absolute `https://schoolmaim.co.il/wp-content/...`. Left alone the mirror fetches those from
+   the live server instead of itself, so a preview deploy depends on the host being switched off
+   and local copies are never used. Asset URLs are now root-relative; page-level absolutes
+   (canonical, `og:url`, JSON-LD) are deliberately left alone — they must stay absolute for SEO
+   and the domain is not changing.
+8. `node fetch-runtime-assets.mjs` — **this one prevented a production break.** Elementor loads a
+   lot of its frontend as webpack chunks requested at runtime (`lightbox.<hash>.bundle.min.js`,
+   `nav-menu.*`, `gallery.*`, `posts.*`, `load-more.*`, `dialog.min.js`, conditional CSS, …).
+   Those URLs appear nowhere in the HTML, so wget never fetched them and the mirror was quietly
+   loading them from the live server. Once that server goes away — or the domain points at Vercel
+   — they 404 and the lightbox, gallery, nav menu, contact buttons and articles list stop working.
+   This drives a real browser over every page, records what is actually requested, and downloads
+   what is missing. 17 files were recovered this way.
+
 `node check-mirror.mjs` audits the result: it walks every reference in every page and
-stylesheet and asserts the target exists on disk.
+stylesheet and asserts the target exists on disk. `node sweep-404.mjs` is the stronger check —
+it loads pages in a real browser and reports 404s, JS errors and any request that escapes to the
+old host. Static scanning cannot see runtime-built URLs; only the browser can.
 
 > If you ever re-run `fetch-missing.mjs`, do it when no `ffmpeg` re-encode is in flight —
 > it will happily re-download a 121 MB original over a compressed replacement.
@@ -93,14 +110,22 @@ Fonts come from `fonts.googleapis.com` (live CDN, left as-is). Outbound links po
 
 ## Deliberate changes from the original
 
-Three, and only three:
+Four, and only four:
 
 1. **The footer agency credit was removed** — the `האתר נבנה ועוצב ע"י` heading and the iconiq
    logo linking to `iconiqmedia.co.il`, on all 54 pages (`remove-credit.mjs`). The logo file was
    deleted with it. The verification tools strip the same block from the live page before
    comparing, so this change does not mask real differences.
 2. **Two videos were re-encoded** to get under the 100 MB per-file limit (see above).
-3. **The main menu was made to fit on one line** — see `public/wp-content/site-fixes.css`.
+3. **The hero video was re-encoded to 1080p** — `סרטון-מוכן-עם-החדשים-1.mp4`. The source
+   uploaded to WordPress is 1280×720 (confirmed against the live media library: no
+   higher-resolution copy exists), but the hero displays it at 1920×1080 on a normal desktop and
+   2560×1440 on a large one, so the browser was stretching it 1.5–2×. It is now upscaled once,
+   properly (denoise → lanczos → mild sharpen, CRF 24, audio dropped since Elementor plays it
+   muted): 8.4 MB → 22 MB. This does **not** add detail that was never recorded — it only avoids
+   the browser's naive stretch. A genuinely sharp hero needs a higher-resolution master from the
+   owner; the 720p original is kept in `originals/`.
+4. **The main menu was made to fit on one line** — see `public/wp-content/site-fixes.css`.
    The 10 menu items need ~1019px, but the header only gives the nav 988px at 1440, 876px at
    1280 and 750px at 1100, so `צור קשר` wrapped onto a second row on every common laptop
    width. The fix scales item font-size and padding with the viewport; at ~1540px and above it
